@@ -1,0 +1,10 @@
+@model ResumenViewModel
+@* Partial reutilizable: tarjetas de resumen (principio DRY) *@
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card border-success"><div class="card-body">
+        <div class="text-muted small">Productos registrados</div><div class="fs-3 fw-bold">@Model.TotalProductos</div></div></div></div>
+    <div class="col-md-4"><div class="card border-success"><div class="card-body">
+        <div class="text-muted small">Valor del inventario</div><div class="fs-3 fw-bold">Bs @Model.ValorInventario.ToString("N2")</div></div></div></div>
+    <div class="col-md-4"><div class="card border-warning"><div class="card-body">
+        <div class="text-muted small">Con stock bajo</div><div class="fs-3 fw-bold">@Model.StockBajo</div></div></div></div>
+</div>

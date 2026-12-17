@@ -1,0 +1,22 @@
+@model ProductoIndexViewModel
+@{ ViewData["Title"] = "Productos"; }
+<h1>Productos</h1>
+
+<partial name="_ResumenBox" model="Model.Resumen" />
+
+<a class="btn btn-success mb-3" asp-action="Create">Nuevo producto</a>
+<table class="table table-striped">
+    <thead><tr><th>Nombre</th><th>Categoría</th><th>Precio (Bs)</th><th>Stock</th><th>Estado</th></tr></thead>
+    <tbody>
+    @foreach (var p in Model.Productos)
+    {
+        <tr>
+            <td>@p.Nombre</td>
+            <td>@p.Categoria</td>
+            <td>@p.Precio.ToString("N2")</td>
+            <td>@p.Stock</td>
+            <td><partial name="_EstadoStock" model="p.Stock" /></td>
+        </tr>
+    }
+    </tbody>
+</table>
