@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using TiendaApp.Models;
 
 namespace TiendaApp.Data;
 
-public class ApplicationDbContext : DbContext
+// Actividad 10: hereda de IdentityDbContext para crear las tablas AspNetUsers, AspNetRoles, etc.
+public class ApplicationDbContext : IdentityDbContext<IdentityUser>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)

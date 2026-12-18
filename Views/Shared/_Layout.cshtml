@@ -21,6 +21,9 @@
                 <li class="nav-item"><a class="nav-link" asp-controller="Productos" asp-action="Index">Productos</a></li>
                 <li class="nav-item"><a class="nav-link" href="/promociones-del-mes/barrio-norte">Ofertas</a></li>
             </ul>
+
+            @* Actividad 10: estado de sesión (partial reutilizable) *@
+            <partial name="_LoginPartial" />
         </div>
     </nav>
 
@@ -28,6 +31,10 @@
         @if (TempData["Exito"] is string msg)
         {
             <div class="alert alert-success">@msg</div>
+        }
+        @if (TempData["Error"] is string err)
+        {
+            <div class="alert alert-danger">@err</div>
         }
         @RenderBody()
     </main>

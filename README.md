@@ -1,22 +1,35 @@
-# TiendaApp - Actividad 9: Blindaje de Datos y Arquitectura Visual Reutilizable
+# TiendaApp - Actividad 10: Blindaje de Identidad y Gestión de Roles
 
 ## Cambios
-- `ViewModels/`: `ProductoCreateViewModel` (entrada, con Data Annotations) y `ProductoIndexViewModel` (+ `ResumenViewModel`, `ProductoListItemViewModel`).
-- `ProductosController`: POST recibe el ViewModel, valida `ModelState.IsValid` y mapea a la entidad. Index proyecta a ViewModels.
-- `Views/Shared/_Layout.cshtml`: menú, colores y pie unificados; sección `Scripts`.
-- Partials: `_ResumenBox`, `_EstadoStock`, `_ValidationScriptsPartial`.
+- `TiendaApp.csproj`: paquetes `Microsoft.AspNetCore.Identity.EntityFrameworkCore` e `Identity.UI`.
+- `ApplicationDbContext` ahora hereda de `IdentityDbContext<IdentityUser>`.
+- `Program.cs`: `AddDefaultIdentity` + `.AddRoles<IdentityRole>()`, rutas de cookie, **seeding de roles** (`Admin`, `Usuario`) y admin inicial, y orden de middlewares `UseRouting -> UseAuthentication -> UseAuthorization`.
+- `AccountController` + vistas: Registro (asigna rol `Usuario`), Login, Logout y Acceso Denegado.
+- `ProductosController`: `[Authorize]` en la clase; `Create`, `Edit` y `Delete` con `[Authorize(Roles = "Admin")]`. `OfertasEspeciales` es `[AllowAnonymous]`.
+- `Views/Productos/Index.cshtml`: botones Nuevo/Editar/Borrar solo visibles para Admin.
+- `_Layout` + `_LoginPartial`: muestra usuario, rol y Cerrar sesión.
 
-## Ejecutar
-`dotnet ef database update` (si aún no lo hiciste) y `dotnet run`.
+## Ejecutar (IMPORTANTE: migración nueva)
+```
+dotnet restore
+dotnet ef migrations add AgregarIdentity
+dotnet ef database update
+dotnet run
+```
+(En Visual Studio: Consola del Administrador de paquetes -> `Add-Migration AgregarIdentity` y `Update-Database`.)
 
-## Pruebas QA
-1. Over-posting: con F12 agrega a mano un `<input name="Id" value="99">` o `AdminStatus` al formulario; el sistema lo ignora.
-2. Frontend: deja campos vacíos -> mensajes rojos y no se envía.
-3. Backend: desactiva JavaScript, envía datos basura -> el controlador devuelve la vista con errores.
+## Cuenta de prueba (Admin, creada por el seeding)
+- Correo: `admin@laeconomica.com`
+- Contraseña: `Admin123!`
+
+## Pruebas QA (Matriz de pruebas cruzadas)
+1. **Anonimato:** sin iniciar sesión, entra a `/Productos` -> redirige a `/Account/Login`.
+2. **Usuario común:** Registro nuevo (rol `Usuario`) -> ve la lista sin botones; entra a `/Productos/Create` o `/Productos/Delete/1` -> **Acceso denegado**.
+3. **Administrador:** inicia sesión con el admin -> ve Nuevo/Editar/Borrar y puede usarlos.
 
 ## Git
 ```
 git add .
-git commit -m "feat: implementacion de viewmodels, validaciones y layouts"
+git commit -m "security: implementacion de identity, roles y autorizacion"
 git push
 ```
